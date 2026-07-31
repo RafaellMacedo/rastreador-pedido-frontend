@@ -1,38 +1,32 @@
-import { Box, Button, Container, Typography } from "@mui/material";
-import { Outlet, useNavigate } from "react-router-dom";
+import { Box, Toolbar } from "@mui/material";
+import { Outlet } from "react-router-dom";
 
-import { useAuth } from "../contexts/AuthContext";
+import Sidebar from "../components/Sidebar";
+import Header from "../components/Header";
+
+const drawerWidth = 240;
 
 function PrivateLayout() {
-  const { logout } = useAuth();
-  const navigate = useNavigate();
-
-  function handleLogout() {
-    logout();
-    navigate("/login");
-  }
-
   return (
-    <Box>
+    <Box sx={{ display: "flex" }}>
+
+      <Header />
+
+      <Sidebar />
+
       <Box
+        component="main"
         sx={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          padding: 2,
-          borderBottom: "1px solid #ddd",
+          flexGrow: 1,
+          p: 3,
+          marginLeft: `${drawerWidth}px`,
         }}
       >
-        <Typography variant="h6">Rastreador de Pedidos</Typography>
+        <Toolbar />
 
-        <Button variant="outlined" onClick={handleLogout}>
-          Sair
-        </Button>
+        <Outlet />
       </Box>
 
-      <Container sx={{ mt: 4 }}>
-        <Outlet />
-      </Container>
     </Box>
   );
 }
