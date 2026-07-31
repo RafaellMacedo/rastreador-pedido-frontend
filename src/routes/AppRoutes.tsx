@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 
+import CreateOrder from "../pages/CreateOrder/CreateOrder";
 import Dashboard from "../pages/Dashboard/Dashboard";
 import Login from "../pages/Login/Login";
 import Orders from "../pages/Orders/Orders";
@@ -19,6 +20,8 @@ export default function AppRoutes() {
           <Route path="/dashboard" element={<Dashboard />} />
 
           <Route path="/orders" element={<Orders />} />
+
+          <Route path="/orders/new" element={<CreateOrder />} />
         </Route>
       </Route>
     </Routes>
