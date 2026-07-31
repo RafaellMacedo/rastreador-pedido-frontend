@@ -1,19 +1,8 @@
-import { api } from "./api";
+import { api } from "../api/axios";
+import type { Pedido } from "../types/pedido";
 
-export interface Pedido {
-  id: number;
-  codigo: string;
-  status: string;
-}
-
-export async function listarPedidos() {
+export async function getPedidos(): Promise<Pedido[]> {
   const response = await api.get<Pedido[]>("/pedidos");
-
-  return response.data;
-}
-
-export async function buscarPedido(id: number) {
-  const response = await api.get<Pedido>(`/pedidos/${id}`);
 
   return response.data;
 }

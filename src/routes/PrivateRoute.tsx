@@ -1,13 +1,16 @@
-import { ReactNode } from "react";
-import { Navigate } from "react-router-dom";
-import { isAuthenticated } from "../services/authService";
+import { Navigate, Outlet } from "react-router-dom";
+import { useAuth } from "../contexts/AuthContext";
 
-interface PrivateRouteProps {
-  children: ReactNode;
+export default function PrivateRoute() {
+  const { isAuthenticated, loading } = useAuth();
+
+  if (loading) {
+    return <div>Carregando...</div>;
+  }
+
+  if (!isAuthenticated) {
+    return <Navigate to="/login" replace />;
+  }
+
+  return <Outlet />;
 }
-
-function PrivateRoute({ children }: PrivateRouteProps) {
-  return isAuthenticated() ? children : <Navigate to="/" replace />;
-}
-
-export default PrivateRoute;
