@@ -4,6 +4,7 @@ import Dashboard from "../pages/Dashboard/Dashboard";
 import Login from "../pages/Login/Login";
 import Orders from "../pages/Orders/Orders";
 
+import PrivateLayout from "../layouts/PrivateLayout";
 import PrivateRoute from "./PrivateRoute";
 
 export default function AppRoutes() {
@@ -13,10 +14,12 @@ export default function AppRoutes() {
 
       <Route path="/login" element={<Login />} />
 
-      {/* Rotas privadas */}
       <Route element={<PrivateRoute />}>
-        <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/orders" element={<Orders />} />
+        <Route element={<PrivateLayout />}>
+          <Route path="/dashboard" element={<Dashboard />} />
+
+          <Route path="/orders" element={<Orders />} />
+        </Route>
       </Route>
     </Routes>
   );
