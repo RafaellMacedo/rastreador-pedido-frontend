@@ -1,11 +1,12 @@
 import {
-    Drawer,
-    List,
-    ListItemButton,
-    ListItemIcon,
-    ListItemText,
+  Drawer,
+  List,
+  ListItemButton,
+  ListItemIcon,
+  ListItemText,
 } from "@mui/material";
 
+import AddShoppingCartIcon from "@mui/icons-material/AddShoppingCart";
 import DashboardIcon from "@mui/icons-material/Dashboard";
 import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
 
@@ -41,6 +42,13 @@ function Sidebar() {
           </ListItemIcon>
 
           <ListItemText primary="Pedidos" />
+        </ListItemButton>
+        <ListItemButton component={NavLink} to="/orders/new">
+          <ListItemIcon>
+            <AddShoppingCartIcon />
+          </ListItemIcon>
+
+          <ListItemText primary="Novo Pedido" />
         </ListItemButton>
       </List>
     </Drawer>
