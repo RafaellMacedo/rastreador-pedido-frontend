@@ -14,3 +14,9 @@ export async function createPedido(pedido: CreateOrderRequest) {
 
   return response.data;
 }
+
+export async function getPedidoById(id: number): Promise<Pedido> {
+  const response = await api.get(`/pedidos/${id}`);
+
+  return response.data;
+}
