@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 
 import {
   Alert,
+  Box,
   Button,
   CircularProgress,
   Dialog,
@@ -68,7 +69,12 @@ function Orders() {
   }
 
   return (
-    <div>
+    <Box
+      sx={{
+        width: "100%",
+        maxWidth: "1200px",
+      }}
+    >
       <Typography variant="h4" mb={3}>
         Pedidos
       </Typography>
@@ -237,7 +243,7 @@ function Orders() {
           )}
         </DialogContent>
       </Dialog>
-    </div>
+    </Box>
   );
 }
 
